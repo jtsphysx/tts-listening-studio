@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Approach & Landing",
+    "text": "Turkish seven four seven, wind two seven zero degrees, eight knots, runway three five left, cleared to land.",
+    "pause_ms": 350
+  },
+  {
+    "category": "Taxi Instructions",
+    "text": "SunExpress eight zero two, turn right at taxiway Echo, hold short of runway two four, contact Ground on one two one point niner.",
+    "pause_ms": 400
+  },
+  {
+    "category": "Radar Vectors",
+    "text": "Pegasus three one five, turn left heading zero niner zero, descend and maintain three thousand feet, QNH one zero one three.",
+    "pause_ms": 300
+  },
+  {
+    "category": "Emergency & Go Around",
+    "text": "All stations, go around, wind shear reported on short final, fly runway heading, climb to five thousand feet.",
+    "pause_ms": 500
+  }
+]

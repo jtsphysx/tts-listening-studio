@@ -1,0 +1,60 @@
+<speak>
+  <!-- Blok 1: Yönergeler (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      Part 1 Listening <break time="1.5s"/>
+      <break time="2s"/> Directions for items 1 to 24. <break time="1s"/>
+      Listen to the statements and select the best answer <break time="0.5s"/> A, <break time="0.25s"/> b, <break time="0.25s"/> c, <break time="0.25s"/> or d, <break time="1s"/> and mark your answer sheet. <break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 2: Sorular 1-24 (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      1. <break time="1s"/> Has Maria been busy with her studies this semester? <break time="5s"/><break time="5s"/><break time="5s"/>
+      2. <break time="1s"/> Did Tony create that recipe himself? <break time="5s"/><break time="5s"/><break time="5s"/>
+      3. <break time="1s"/> Why didn't the bottle leak after the experiment? <break time="5s"/><break time="5s"/><break time="5s"/>
+      4. <break time="1s"/> Why are the soldiers awake at this hour? <break time="5s"/><break time="5s"/><break time="5s"/>
+      5. <break time="1s"/> What do we call a short form of an expression? <break time="5s"/><break time="5s"/><break time="5s"/>
+      6. <break time="1s"/> What does a spark plug do? <break time="5s"/><break time="5s"/><break time="5s"/>
+      7. <break time="1s"/> Is the ceremony confirmed for Saturday? <break time="5s"/><break time="5s"/><break time="5s"/>
+      8. <break time="1s"/> What's wrong with the engine today? <break time="5s"/><break time="5s"/><break time="5s"/>
+      9. <break time="1s"/> What is the height of Mount Everest exactly? <break time="5s"/><break time="5s"/><break time="5s"/>
+      10. <break time="1s"/> Why didn't Linda cook the carrots? <break time="5s"/><break time="5s"/><break time="5s"/>
+      11. <break time="1s"/> Can you change the shape of this metal bar? <break time="5s"/><break time="5s"/><break time="5s"/>
+      12. <break time="1s"/> Can the sergeant approve this request? <break time="5s"/><break time="5s"/><break time="5s"/>
+      13. <break time="1s"/> What is the job of a police officer? <break time="5s"/><break time="5s"/><break time="5s"/>
+      14. <break time="1s"/> How can I make the car go faster? <break time="5s"/><break time="5s"/><break time="5s"/>
+      15. <break time="1s"/> Should we tell the commander about this problem? <break time="5s"/><break time="5s"/><break time="5s"/>
+      16. <break time="1s"/> Does Larry's car need so much work? <break time="5s"/><break time="5s"/><break time="5s"/>
+      17. <break time="1s"/> Did everyone get a fair share of the cake? <break time="5s"/><break time="5s"/><break time="5s"/>
+      18. <break time="1s"/> Can I trust Jane about this work? <break time="5s"/><break time="5s"/><break time="5s"/>
+      19. <break time="1s"/> What happens to a sponge when you put it in water? <break time="5s"/><break time="5s"/><break time="5s"/>
+      20. <break time="1s"/> Why are they so worried? <break time="5s"/><break time="5s"/><break time="5s"/>
+      21. <break time="1s"/> Why was Jason's brother taken to the court? <break time="5s"/><break time="5s"/><break time="5s"/>
+      22. <break time="1s"/> Where do the gases go after combustion? <break time="5s"/><break time="5s"/><break time="5s"/>
+      23. <break time="1s"/> Who has authority over Department of Defense? <break time="5s"/><break time="5s"/><break time="5s"/>
+      24. <break time="1s"/> How many miles has this car been driven? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 3: Yönerge (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      Directions for item 25. Listen to the paragraph and select the topic. Mark your answer on the answer sheet. <break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 4: Paragraf 25 (Natalie) -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      25. <break time="1s"/> Officer Davis works at the Southern border, where his duty is to inspect every vehicle that crosses. <break time="0.75s"/>
+      Last week, he caught a driver who was attempting to commit a serious crime by transporting illegal weapons. <break time="0.75s"/>
+      The man was immediately arrested and charged in a federal court. <break time="0.25s"/>
+      Davis was awarded for his attention and quick thinking. <break time="1s"/> <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 5: Kapanış (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      This is the end of the listening part of the test <break time="5s"/>
+    </prosody>
+  </voice>
+</speak>

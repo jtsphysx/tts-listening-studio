@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local & Colab TTS Studio — Whisper Doğrulamalı Ses Üretici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-badge">🎙️ TTS</div>
+        <div>
+          <h1 class="app-title">Offline & Colab TTS Audio Studio</h1>
+          <p class="app-subtitle">100% Yerel / Çevrimdışı Sentezleme • Kelime Arası Boşluk Kontrolü • Toplu MP3 • SSML Sınav Modu • Whisper AI Doğrulama</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <button type="button" class="btn btn-outline-cyan btn-xs" onclick="openOutputFolder('output')" title="Bilgisayardaki çıktı klasörünü aç" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; cursor: pointer; border-radius: 20px; font-weight: 600;">
+          📁 Çıktı Klasörünü Aç (Windows)
+        </button>
+        <span class="badge badge-offline">● 100% Çevrimdışı & Ücretsiz</span>
+        <span class="badge badge-colab">⚡ Colab T4 Uyumlu</span>
+        <span class="badge badge-whisper">🤖 Whisper STT Aktif</span>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="single-tab">⚡ Tekli Ses & Boşluk Ayarı</button>
+      <button class="nav-tab" data-tab="ssml-tab">🎯 SSML & Listening Sınavı</button>
+      <button class="nav-tab" data-tab="templates-tab" id="nav-btn-templates">📑 TEMPLATES</button>
+      <button class="nav-tab" data-tab="emretts-tab" id="nav-btn-emretts">🤖 EMRE-TTS AGENT</button>
+      <button class="nav-tab" data-tab="saved-tab" id="nav-btn-saved">💾 Kayıtlılar</button>
+      <button class="nav-tab" data-tab="whisper-tab">🔍 Whisper STT Doğrulama</button>
+      <button class="nav-tab" data-tab="colab-tab">🚀 Google Colab Entegrasyonu</button>
+    </nav>
+
+    <!-- TAB 1: SINGLE TTS WITH PAUSE CONTROL -->
+    <section id="single-tab" class="tab-content active">
+      <div class="grid-layout">
+        <!-- Settings Column -->
+        <div class="card controls-card">
+          <h2 class="card-title">⚙️ Sentez & Boşluk Parametreleri</h2>
+
+          <div class="form-group">
+            <label class="form-label">TTS Motoru</label>
+            <div class="radio-toggle">
+              <label class="radio-label active" id="lbl-engine-offline">
+                <input type="radio" name="engine" value="offline" checked>
+                <span>🏠 Yerel Offline (0 TL / SAPI5)</span>
+              </label>
+              <label class="radio-label" id="lbl-engine-piper">
+                <input type="radio" name="engine" value="piper">
+                <span>🏠 Piper Neural (100% Çevrimdışı AI)</span>
+              </label>
+              <label class="radio-label" id="lbl-engine-edge">
+                <input type="radio" name="engine" value="edge">
+                <span>🌐 Neural Edge (Ücretsiz HD)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voice-select">Ses Seçimi</label>
+            <select id="voice-select" class="form-control"></select>
+          </div>
+
+          <!-- SLIDER: WORD PAUSE -->
+          <div class="form-group highlight-box">
+            <div class="slider-header">
+              <label class="form-label" for="word-pause-slider">⏱️ Kelimeler Arası Boşluk (Inter-Word Gap)</label>
+              <span class="slider-value" id="word-pause-val">0 ms (Doğal)</span>
+            </div>
+            <input type="range" id="word-pause-slider" class="range-slider" min="0" max="2000" step="50" value="0">
+            <div class="range-ticks">
+              <span>0 (Doğal)</span>
+              <span>250ms</span>
+              <span>500ms</span>
+              <span>1000ms</span>
+              <span>2000ms</span>
+            </div>
+            <p class="field-hint">Kelimeler arasına milisaniye cinsinden saf sessizlik ekler. Telaffuz ve dikte çalışmaları için idealdir.</p>
+          </div>
+
+          <!-- SLIDER: SENTENCE PAUSE -->
+          <div class="form-group">
+            <div class="slider-header">
+              <label class="form-label" for="sentence-pause-slider">⏸️ Cümle / Nokta Arası Boşluk</label>
+              <span class="slider-value" id="sentence-pause-val">600 ms</span>
+            </div>
+            <input type="range" id="sentence-pause-slider" class="range-slider" min="100" max="3000" step="100" value="600">
+          </div>
+
+          <!-- SLIDER: SPEECH RATE -->
+          <div class="form-group">
+            <div class="slider-header">
+              <label class="form-label" for="speech-rate-slider">🗣️ Konuşma Hızı (Rate)</label>
+              <span class="slider-value" id="speech-rate-val">175 WPM</span>
+            </div>
+            <input type="range" id="speech-rate-slider" class="range-slider" min="100" max="250" step="5" value="175">
+          </div>
+
+          <!-- TAG CHIPS -->
+          <div class="form-group">
+            <label class="form-label">Hızlı Boşluk Etiketi Ekle (Metne Tıklayınca Eklenir):</label>
+            <div class="chip-container">
+              <button type="button" class="chip" onclick="insertTag('[pause:300ms]')">+ 300ms Duraklama</button>
+              <button type="button" class="chip" onclick="insertTag('[pause:600ms]')">+ 600ms Duraklama</button>
+              <button type="button" class="chip" onclick="insertTag('[pause:1s]')">+ 1sn Sessizlik</button>
+              <button type="button" class="chip" onclick="insertTag('[silence:2s]')">+ 2sn Sessizlik</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor & Audio Column -->
+        <div class="card editor-card">
+          <div class="card-header-actions">
+            <h2 class="card-title">📝 Metin Editörü</h2>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetText('landing')">✈️ Landing Seti</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetText('checklist')">📋 Checklist</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetText('clear')">Temizle</button>
+            </div>
+          </div>
+
+          <textarea id="single-text" class="text-editor" rows="7" placeholder="Seslendirilecek metni buraya yazın veya hazır şablonlardan birini seçin..."></textarea>
+
+          <div class="action-buttons">
+            <button id="btn-synthesize" class="btn btn-primary" onclick="synthesizeSingle()">
+              <span class="btn-icon">▶️</span> Sese Dönüştür (MP3 Üret)
+            </button>
+            <button id="btn-verify-single" class="btn btn-accent" onclick="verifyCurrentAudio()" disabled>
+              <span class="btn-icon">🤖</span> Whisper ile Doğrula
+            </button>
+          </div>
+
+          <!-- AUDIO PLAYER DISPLAY -->
+          <div id="player-container" class="player-card" style="display: none;">
+            <div class="player-info">
+              <div class="player-title" id="player-filename">speech.mp3</div>
+              <div class="player-meta" id="player-meta">Süre: 0.0s | Kelimeler: 0</div>
+            </div>
+            <audio id="audio-element" controls class="audio-native"></audio>
+            <div class="player-download-row">
+              <a id="download-audio-link" href="#" download class="btn btn-download btn-sm">💾 Bu MP3'ü İndir</a>
+              <span id="player-status-badge" class="badge badge-success">Üretildi</span>
+            </div>
+          </div>
+
+          <!-- WHISPER RESULT IN SINGLE TAB -->
+          <div id="single-whisper-result" class="whisper-box" style="display: none;">
+            <div class="whisper-header">
+              <span class="whisper-title">🤖 Whisper STT Doğrulama Raporu</span>
+              <span id="single-accuracy-badge" class="badge badge-accuracy">%100 Doğruluk</span>
+            </div>
+            <div class="whisper-body">
+              <p><strong>Whisper Deşifresi:</strong> <span id="single-whisper-text"></span></p>
+              <div id="single-segments-list" class="segments-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SSML & LISTENING EXAM STUDIO -->
+    <section id="ssml-tab" class="tab-content">
+      <!-- HEADER BANNER -->
+      <div class="ssml-banner-card card">
+        <div class="card-header-actions">
+          <div style="display: flex; align-items: center; gap: 0.9rem;">
+            <div class="ssml-logo-icon">🔀</div>
+            <div>
+              <h2 class="card-title" style="font-size: 1.35rem; margin-bottom: 0.2rem;">Listening SSML Stüdyosu</h2>
+              <p class="card-sub" style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">Çok sesli sınav sesi üretimi: biçimlendirme = konuşmacı</p>
+            </div>
+          </div>
+          <!-- TOP HEADER STATS PILLS -->
+          <div class="header-badges" id="ssml-header-stats">
+            <span class="badge badge-stat" id="stat-questions">2 soru</span>
+            <span class="badge badge-stat" id="stat-sentences">4 cümle</span>
+            <span class="badge badge-stat" id="stat-voices">3 ses</span>
+            <span class="badge badge-stat-accent" id="stat-duration">tahmini süre ≈ 50 sn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-layout" style="margin-top: 1.25rem;">
+        <!-- LEFT COLUMN: HEDEF PARAGRAF & SORU METNİ -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card-header-actions" style="margin-bottom: 0;">
+            <h3 class="card-title" style="font-size: 1.1rem;">Hedef Paragraf & Soru Metni</h3>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadSsmlPresetQuestions()">✨ 10 Soruluk Şablon</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearSsmlInput()">🗑️ Temizle</button>
+            </div>
+          </div>
+
+          <!-- KONUŞMACILAR SECTION -->
+          <div class="speakers-section">
+            <div class="section-micro-title">KONUŞMACILAR</div>
+            <div class="speakers-grid">
+              <!-- SES 1 -->
+              <div class="speaker-card speaker-s1">
+                <div class="speaker-header">
+                  <span class="speaker-badge s1-badge">SES 1</span>
+                  <span class="speaker-role">Normal</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="ssml-voice1" class="form-control-sm speaker-select" onchange="onVoiceSelectionChange()"></select>
+              </div>
+
+              <!-- SES 2 -->
+              <div class="speaker-card speaker-s2">
+                <div class="speaker-header">
+                  <span class="speaker-badge s2-badge">SES 2</span>
+                  <span class="speaker-role">Kalın</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="ssml-voice2" class="form-control-sm speaker-select" onchange="onVoiceSelectionChange()"></select>
+              </div>
+
+              <!-- SES 3 -->
+              <div class="speaker-card speaker-s3">
+                <div class="speaker-header">
+                  <span class="speaker-badge s3-badge">SES 3</span>
+                  <span class="speaker-role">İtalik</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="ssml-voice3" class="form-control-sm speaker-select" onchange="onVoiceSelectionChange()"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORMATTING TOOLBAR -->
+          <div class="formatting-toolbar">
+            <button type="button" class="format-btn format-bold" title="Kalın Yap (Ses 2 - Ctrl+B)" onclick="applyFormatting('bold')">B</button>
+            <button type="button" class="format-btn format-italic" title="İtalik Yap (Ses 3 - Ctrl+I)" onclick="applyFormatting('italic')">I</button>
+            <span class="format-hint">Cümleyi seçip B veya I'ya basın · Ctrl+B / Ctrl+I</span>
+            
+            <div class="view-mode-toggle">
+              <button type="button" id="btn-view-cards" class="view-toggle-btn active" title="Görsel kartlar üzerinde düzenle" onclick="setEditorViewMode('visual')">👁️ Görsel Görünüm</button>
+              <button type="button" id="btn-view-raw" class="view-toggle-btn" title="Ham Markdown metnini düzenle" onclick="setEditorViewMode('raw')">📝 Ham Metin</button>
+            </div>
+            <button type="button" class="btn btn-outline-cyan btn-xs" onclick="loadMultiVoiceSample()" title="Kullanıcının örnek diyaloğunu yükle">💡 Örnek Metin</button>
+          </div>
+
+          <!-- TEXT EDITOR (RAW INPUT) -->
+          <div class="editor-input-wrapper" id="raw-editor-wrapper" style="display: none;">
+            <textarea id="ssml-raw-input" class="text-editor" rows="5" placeholder="he is young **she is beautiful** *they are old*&#10;we are still here" oninput="onRawInputChanged()"></textarea>
+          </div>
+
+          <!-- LIVE VISUAL QUESTION CARDS -->
+          <div class="visual-questions-container" id="ssml-visual-cards">
+            <!-- Dynamically generated visual cards matching screenshot -->
+          </div>
+
+          <!-- INFO BOX: NASIL ÇALIŞIR? -->
+          <div class="info-how-it-works">
+            <div class="info-title">Nasıl çalışır?</div>
+            <p>Normal yazı Ses 1, kalın Ses 2, italik Ses 3 olur. Aynı soruda sesler arasında 1 sn boşluk bırakılır.</p>
+            <p style="margin-top: 0.35rem;">Ses sırası başa dönünce yeni soru otomatik başlar. İsterseniz sorular arasına boş satır koyarak kendiniz ayırabilirsiniz.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SSML KODLAMA & ZAMAN ÇİZELGESİ -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- SSML CODE PANEL HEADER -->
+          <div>
+            <div class="card-header-actions" style="margin-bottom: 0.35rem;">
+              <h3 class="card-title" style="font-size: 1.1rem;">SSML Kodlama Paneli</h3>
+              <div class="preset-buttons">
+                <button type="button" class="btn btn-primary btn-sm" onclick="copySsmlCode()">📋 Kodu Kopyala</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadSsmlFile()">↓ .ssml İndir</button>
+              </div>
+            </div>
+            <p class="field-hint" style="margin-bottom: 0.6rem; font-size: 0.8rem;">
+              Kod, soldaki metinden otomatik üretilir. Doğrudan düzenleyebilir veya yeni <code>&lt;break time="5s"/&gt;</code> ekleyebilirsiniz.
+            </p>
+          </div>
+
+          <!-- CODE EDITOR WITH LINE NUMBERS -->
+          <div class="code-editor-container">
+            <div class="code-line-numbers" id="ssml-line-numbers">1</div>
+            <textarea id="ssml-code-editor" class="text-editor code-editor-ssml" rows="18" spellcheck="false" oninput="onSsmlEditorChanged()" onscroll="syncLineNumbersScroll()"></textarea>
+          </div>
+
+          <!-- SES ZAMAN ÇİZELGESİ (TIMELINE) -->
+          <div class="timeline-section">
+            <div class="timeline-header">
+              <span class="timeline-title">Ses Zaman Çizelgesi</span>
+              <span class="timeline-legend">Çizgili alanlar sessizliktir</span>
+            </div>
+            <div class="timeline-container" id="ssml-timeline-container">
+              <!-- Dynamically generated timeline bars matching mockup -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR: SSML KODLAMA VE DURAKLAMA AYARLARI -->
+      <div class="card bottom-settings-card" style="margin-top: 1.25rem;">
+        <div class="bottom-settings-title">SSML Kodlama ve Duraklama Ayarları</div>
+        <div class="bottom-settings-grid">
+          <div class="setting-col">
+            <label class="setting-label" for="ssml-intro-sec">Soru öncesi duraklama (sn)</label>
+            <input type="number" id="ssml-intro-sec" class="form-control-sm" value="1" min="0" max="10" step="0.5" onchange="onSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="ssml-inter-voice-sec">Sesler arası boşluk (sn)</label>
+            <input type="number" id="ssml-inter-voice-sec" class="form-control-sm" value="1" min="0" max="10" step="0.5" onchange="onSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="ssml-answer-sec">Cevap / düşünme süresi (sn)</label>
+            <input type="number" id="ssml-answer-sec" class="form-control-sm" value="10" min="0" max="60" step="1" onchange="onSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="ssml-question-gap-sec">Sorular arası boşluk (sn)</label>
+            <input type="number" id="ssml-question-gap-sec" class="form-control-sm" value="10" min="0" max="60" step="1" onchange="onSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="ssml-prosody-rate">Konuşma hızı</label>
+            <input type="text" id="ssml-prosody-rate" class="form-control-sm" value="0.95" onchange="onSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label">TTS motoru</label>
+            <div class="engine-toggle-pills">
+              <button type="button" id="btn-engine-sapi5" class="engine-pill-btn" onclick="selectSsmlEngine('offline')">Çevrimdışı SAPI5</button>
+              <button type="button" id="btn-engine-piper" class="engine-pill-btn" onclick="selectSsmlEngine('piper')">Piper Neural (Offline)</button>
+              <button type="button" id="btn-engine-edge" class="engine-pill-btn active" onclick="selectSsmlEngine('edge')">Neural Edge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SYNTHESIS BUTTON -->
+        <div style="margin-top: 1rem;">
+          <button id="btn-synthesize-ssml" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 0.85rem;" onclick="synthesizeSsmlAudio()">
+            🎙️ Çok Sesli SSML'i Seslendir (Master Sınav & Soru MP3'leri Üret)
+          </button>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div id="ssml-progress-box" class="progress-box" style="display: none; margin-top: 1rem;">
+          <div class="progress-bar-outer">
+            <div id="ssml-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div id="ssml-progress-text" class="progress-text">İşleniyor...</div>
+        </div>
+      </div>
+
+      <!-- SSML SYNTHESIS RESULTS AREA -->
+      <div id="ssml-results-area" style="display: none; margin-top: 2rem;">
+        <div class="download-hero-card">
+          <div class="download-hero-content">
+            <h3>🎉 Listening Sınav Sesleriniz Hazır!</h3>
+            <p id="ssml-summary-text">10 adet soru MP3'ü, 20 saniye aralıklı Master Sınav MP3'ü ve SSML manifest paketi üretildi.</p>
+          </div>
+          <div class="download-hero-actions">
+            <a id="btn-download-ssml-zip" href="#" download class="btn btn-download-hero">
+              📦 listening_exam_audio.zip İndir
+            </a>
+            <a id="btn-download-ssml-master" href="#" download class="btn btn-secondary">
+              🎵 Master Sınav MP3 İndir
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="openOutputFolder('ssml')" title="Üretilen MP3 dosyalarını Windows klasöründe göster">
+              📁 Klasörde Göster
+            </button>
+          </div>
+        </div>
+
+        <!-- MASTER EXAM AUDIO PLAYER -->
+        <div class="card" style="margin-top: 1.5rem; background: var(--bg-card-sub);">
+          <div class="player-info" style="margin-bottom: 0.75rem;">
+            <div class="player-title" id="ssml-master-filename">🎧 listening_exam_master.mp3 (Tam Sınav Parçası)</div>
+            <div class="player-meta" id="ssml-master-meta">Süre: 0s | Her soru arası 20s duraklama</div>
+          </div>
+          <audio id="ssml-master-audio" controls class="audio-native" style="width: 100%;"></audio>
+        </div>
+
+        <!-- QUESTIONS TABLE -->
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3 class="card-title" style="margin-bottom: 1rem;">📋 Soru Bazında Ayrılmış MP3 Dosyaları</h3>
+          <div class="table-container">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Dosya</th>
+                  <th>Soru Metni</th>
+                  <th>Soru Süresi</th>
+                  <th>Duraklama (Break)</th>
+                  <th>Dinle</th>
+                  <th>İndir</th>
+                </tr>
+              </thead>
+              <tbody id="ssml-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: TEMPLATES & LISTENING EXAM STUDIO (6 READY SSML TEMPLATES) -->
+    <section id="templates-tab" class="tab-content">
+      <!-- HEADER BANNER -->
+      <div class="ssml-banner-card card">
+        <div class="card-header-actions">
+          <div style="display: flex; align-items: center; gap: 0.9rem;">
+            <div class="ssml-logo-icon">📑</div>
+            <div>
+              <h2 class="card-title" style="font-size: 1.35rem; margin-bottom: 0.2rem;">SSML Listening Sınav Şablonları (TEMPLATES)</h2>
+              <p class="card-sub" style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">6 adet hazır format: sınav sorularını hazırlarken sadece o şablonları seçip metinleri değiştirmek yeterlidir.</p>
+            </div>
+          </div>
+          <!-- TOP HEADER STATS PILLS -->
+          <div class="header-badges" id="tpl-header-stats">
+            <span class="badge badge-stat" id="tpl-stat-questions">25 soru</span>
+            <span class="badge badge-stat" id="tpl-stat-voices">2 ses</span>
+            <span class="badge badge-stat-accent" id="tpl-stat-duration">tahmini süre ≈ 12 dk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 TEMPLATE SELECTOR CARDS -->
+      <div class="templates-selector-grid" style="margin-top: 1.25rem;">
+        <button type="button" id="btn-tpl-8-21" class="template-card-btn active" onclick="selectTemplate('8-21')">
+          <span class="template-card-title">⭐ 8-21 (ECL 25 Soru)</span>
+          <span class="template-card-badge">25 Soru • Ken & Natalie • 0.75x</span>
+        </button>
+        <button type="button" id="btn-tpl-ecl-25" class="template-card-btn" onclick="selectTemplate('ecl-25')">
+          <span class="template-card-title">👥 ECL 25 Soru (3 Sesli)</span>
+          <span class="template-card-badge">25 Soru • Guy, Jenny, Ryan • 0.80x</span>
+        </button>
+        <button type="button" id="btn-tpl-quiz-15" class="template-card-btn" onclick="selectTemplate('quiz-15')">
+          <span class="template-card-title">⚡ 15 Soruluk Hızlı Quiz</span>
+          <span class="template-card-badge">15 Soru • 10sn Mola • 0.85x</span>
+        </button>
+        <button type="button" id="btn-tpl-standard-10" class="template-card-btn" onclick="selectTemplate('standard-10')">
+          <span class="template-card-title">🎯 10 Soruluk Standart</span>
+          <span class="template-card-badge">10 Soru • 20sn Mola • 0.80x</span>
+        </button>
+        <button type="button" id="btn-tpl-paragraph-5" class="template-card-btn" onclick="selectTemplate('paragraph-5')">
+          <span class="template-card-title">📖 5 Paragraf & Dikte</span>
+          <span class="template-card-badge">5 Paragraf • Uzun Dinleme • 0.75x</span>
+        </button>
+        <button type="button" id="btn-tpl-custom-25" class="template-card-btn" onclick="selectTemplate('custom-25')">
+          <span class="template-card-title">🛠️ Özel Şablon (25 Soru)</span>
+          <span class="template-card-badge">25 Soru • Boş İskelet • 0.80x</span>
+        </button>
+      </div>
+
+      <!-- TEMPLATE ACTION TOOLBAR -->
+      <div class="template-actions-row">
+        <div class="template-status-text">
+          <span>Seçili Şablon:</span>
+          <strong id="tpl-active-name" style="color: #fbbf24; font-size: 0.95rem;">8-21 (25 Soru - ECL/ALCPT)</strong>
+          <span id="tpl-saved-status" class="badge badge-success" style="display:none; font-size:0.7rem;">💾 Kaydedildi</span>
+        </div>
+        <div class="template-btn-group">
+          <button type="button" class="btn btn-outline-cyan btn-xs" onclick="saveCurrentTemplate()" title="Yapılan değişiklikleri bu şablona kaydet">💾 Şablonu Kaydet</button>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="resetCurrentTemplate()" title="Şablonu orijinal varsayılan haline sıfırla">🔄 Varsayılana Sıfırla</button>
+          <label class="btn btn-secondary btn-xs" style="margin:0; cursor:pointer;" title="Bilgisayardan .ssml dosyası yükle">
+            📂 .SSML Yükle <input type="file" id="tpl-file-loader" accept=".ssml,.xml,.txt" style="display:none;" onchange="loadSsmlFromFile(event)">
+          </label>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="openOutputFolder('ssml')" title="Üretilen MP3 klasörünü aç">📁 Klasörde Göster</button>
+        </div>
+      </div>
+
+      <!-- MAIN 2-COLUMN STUDIO GRID -->
+      <div class="grid-layout">
+        <!-- LEFT COLUMN: HEDEF PARAGRAF & SORU METNİ -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card-header-actions" style="margin-bottom: 0;">
+            <h3 class="card-title" style="font-size: 1.1rem;">Hedef Paragraf & Soru Metni</h3>
+            <div class="preset-buttons">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearTemplateInput()">🗑️ Temizle</button>
+            </div>
+          </div>
+
+          <!-- KONUŞMACILAR SECTION -->
+          <div class="speakers-section">
+            <div class="section-micro-title">KONUŞMACILAR</div>
+            <div class="speakers-grid">
+              <!-- SES 1 -->
+              <div class="speaker-card speaker-s1">
+                <div class="speaker-header">
+                  <span class="speaker-badge s1-badge">SES 1</span>
+                  <span class="speaker-role">Normal / Spiker</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="tpl-voice1" class="form-control-sm speaker-select" onchange="onTplVoiceSelectionChange()"></select>
+              </div>
+
+              <!-- SES 2 -->
+              <div class="speaker-card speaker-s2">
+                <div class="speaker-header">
+                  <span class="speaker-badge s2-badge">SES 2</span>
+                  <span class="speaker-role">Kalın / Kadın</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="tpl-voice2" class="form-control-sm speaker-select" onchange="onTplVoiceSelectionChange()"></select>
+              </div>
+
+              <!-- SES 3 -->
+              <div class="speaker-card speaker-s3">
+                <div class="speaker-header">
+                  <span class="speaker-badge s3-badge">SES 3</span>
+                  <span class="speaker-role">İtalik / İkinci Erkek</span>
+                </div>
+                <div class="speaker-label">Seslendirici</div>
+                <select id="tpl-voice3" class="form-control-sm speaker-select" onchange="onTplVoiceSelectionChange()"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORMATTING TOOLBAR -->
+          <div class="formatting-toolbar">
+            <button type="button" class="format-btn format-bold" title="Kalın Yap (Ses 2 - Ctrl+B)" onclick="applyTplFormatting('bold')">B</button>
+            <button type="button" class="format-btn format-italic" title="İtalik Yap (Ses 3 - Ctrl+I)" onclick="applyTplFormatting('italic')">I</button>
+            <span class="format-hint">Metni seçip B veya I'ya basın · Ctrl+B / Ctrl+I</span>
+            
+            <div class="view-mode-toggle">
+              <button type="button" id="btn-tpl-view-cards" class="view-toggle-btn active" title="Görsel kartlar üzerinde düzenle" onclick="setTplEditorViewMode('visual')">👁️ Görsel Görünüm</button>
+              <button type="button" id="btn-tpl-view-raw" class="view-toggle-btn" title="Ham metin olarak düzenle" onclick="setTplEditorViewMode('raw')">📝 Ham Metin</button>
+            </div>
+          </div>
+
+          <!-- TEXT EDITOR (RAW INPUT) -->
+          <div class="editor-input-wrapper" id="tpl-raw-editor-wrapper" style="display: none;">
+            <textarea id="tpl-raw-input" class="text-editor" rows="12" placeholder="Soruları satır satır veya markdown formatında yazın..." oninput="onTplRawInputChanged()"></textarea>
+          </div>
+
+          <!-- LIVE VISUAL QUESTION CARDS (ALT ALTA SORULAR) -->
+          <div class="visual-questions-container" id="tpl-visual-cards" style="max-height: 650px; overflow-y: auto; padding-right: 4px;">
+            <!-- Dynamically generated visual cards for all 25 questions -->
+          </div>
+
+          <!-- INFO BOX: NASIL ÇALIŞIR? -->
+          <div class="info-how-it-works">
+            <div class="info-title">Nasıl çalışır?</div>
+            <p>Soldaki kartlardaki soru metinlerini doğrudan tıklayarak düzenleyebilirsiniz. Yapılan değişiklikler sağdaki SSML koduna anında yansır.</p>
+            <p style="margin-top: 0.35rem;">Sınav hazır olduğunda alttaki <strong>"🎙️ Çok Sesli SSML'i Seslendir"</strong> butonuna basarak 25 soruluk tam MP3 setini ve Master Sınav parçasını tek tıkla üretin.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SSML KODLAMA & ZAMAN ÇİZELGESİ -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- SSML CODE PANEL HEADER -->
+          <div>
+            <div class="card-header-actions" style="margin-bottom: 0.35rem;">
+              <h3 class="card-title" style="font-size: 1.1rem;">SSML Kodlama Paneli</h3>
+              <div class="preset-buttons">
+                <button type="button" class="btn btn-primary btn-sm" onclick="copyTplSsmlCode()">📋 Kodu Kopyala</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadTplSsmlFile()">↓ .ssml İndir</button>
+              </div>
+            </div>
+            <p class="field-hint" style="margin-bottom: 0.6rem; font-size: 0.8rem;">
+              SSML kodu seçili şablondan ve soldaki sorulardan üretilir. Doğrudan kod üzerinde düzenleme yapabilir veya yeni <code>&lt;break time="5s"/&gt;</code> ekleyebilirsiniz.
+            </p>
+          </div>
+
+          <!-- CODE EDITOR WITH LINE NUMBERS -->
+          <div class="code-editor-container">
+            <div class="code-line-numbers" id="tpl-line-numbers">1</div>
+            <textarea id="tpl-code-editor" class="text-editor code-editor-ssml" rows="22" spellcheck="false" oninput="onTplSsmlEditorChanged()" onscroll="syncTplLineNumbersScroll()"></textarea>
+          </div>
+
+          <!-- SES ZAMAN ÇİZELGESİ (TIMELINE) -->
+          <div class="timeline-section">
+            <div class="timeline-header">
+              <span class="timeline-title">Ses Zaman Çizelgesi</span>
+              <span class="timeline-legend">Çizgili alanlar sessizliktir</span>
+            </div>
+            <div class="timeline-container" id="tpl-timeline-container">
+              <!-- Dynamically generated timeline bars -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR: SSML KODLAMA VE DURAKLAMA AYARLARI -->
+      <div class="card bottom-settings-card" style="margin-top: 1.25rem;">
+        <div class="bottom-settings-title">SSML Kodlama ve Duraklama Ayarları</div>
+        <div class="bottom-settings-grid">
+          <div class="setting-col">
+            <label class="setting-label" for="tpl-intro-sec">Soru öncesi duraklama (sn)</label>
+            <input type="number" id="tpl-intro-sec" class="form-control-sm" value="1" min="0" max="10" step="0.5" onchange="onTplSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="tpl-inter-voice-sec">Sesler arası boşluk (sn)</label>
+            <input type="number" id="tpl-inter-voice-sec" class="form-control-sm" value="1" min="0" max="10" step="0.5" onchange="onTplSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="tpl-answer-sec">Cevap / düşünme süresi (sn)</label>
+            <input type="number" id="tpl-answer-sec" class="form-control-sm" value="15" min="0" max="60" step="1" onchange="onTplSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="tpl-question-gap-sec">Sorular arası boşluk (sn)</label>
+            <input type="number" id="tpl-question-gap-sec" class="form-control-sm" value="0" min="0" max="60" step="1" onchange="onTplSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label" for="tpl-prosody-rate">Konuşma hızı</label>
+            <input type="text" id="tpl-prosody-rate" class="form-control-sm" value="0.75" onchange="onTplSettingParamChanged()">
+          </div>
+
+          <div class="setting-col">
+            <label class="setting-label">TTS motoru</label>
+            <div class="engine-toggle-pills">
+              <button type="button" id="btn-tpl-engine-sapi5" class="engine-pill-btn" onclick="selectTplEngine('offline')">Çevrimdışı SAPI5</button>
+              <button type="button" id="btn-tpl-engine-piper" class="engine-pill-btn" onclick="selectTplEngine('piper')">Piper Neural (Offline)</button>
+              <button type="button" id="btn-tpl-engine-edge" class="engine-pill-btn active" onclick="selectTplEngine('edge')">Neural Edge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SYNTHESIS BUTTON -->
+        <div style="margin-top: 1rem;">
+          <button id="btn-synthesize-tpl" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 0.85rem;" onclick="synthesizeTemplateAudio()">
+            🎙️ Çok Sesli SSML'i Seslendir (Master Sınav & Soru MP3'leri Üret)
+          </button>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div id="tpl-progress-box" class="progress-box" style="display: none; margin-top: 1rem;">
+          <div class="progress-bar-outer">
+            <div id="tpl-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div id="tpl-progress-text" class="progress-text">İşleniyor...</div>
+        </div>
+      </div>
+
+      <!-- SSML SYNTHESIS RESULTS AREA -->
+      <div id="tpl-results-area" style="display: none; margin-top: 2rem;">
+        <div class="download-hero-card">
+          <div class="download-hero-content">
+            <h3>🎉 Listening Sınav Sesleriniz Hazır!</h3>
+            <p id="tpl-summary-text">25 adet soru MP3'ü, Master Sınav MP3'ü ve SSML manifest paketi üretildi.</p>
+          </div>
+          <div class="download-hero-actions">
+            <a id="btn-download-tpl-zip" href="#" download class="btn btn-download-hero">
+              📦 listening_exam_audio.zip İndir
+            </a>
+            <a id="btn-download-tpl-master" href="#" download class="btn btn-secondary">
+              🎵 Master Sınav MP3 İndir
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="openOutputFolder('ssml')" title="Üretilen MP3 dosyalarını Windows klasöründe göster">
+              📁 Klasörde Göster
+            </button>
+          </div>
+        </div>
+
+        <!-- MASTER EXAM AUDIO PLAYER -->
+        <div class="card" style="margin-top: 1.5rem; background: var(--bg-card-sub);">
+          <div class="player-info" style="margin-bottom: 0.75rem;">
+            <div class="player-title" id="tpl-master-filename">🎧 listening_exam_master.mp3 (Tam Sınav Parçası)</div>
+            <div class="player-meta" id="tpl-master-meta">Süre: 0s | Sınav Parçası</div>
+          </div>
+          <audio id="tpl-master-audio" controls class="audio-native" style="width: 100%;"></audio>
+        </div>
+
+        <!-- QUESTIONS TABLE -->
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3 class="card-title" style="margin-bottom: 1rem;">📋 Soru Bazında Ayrılmış MP3 Dosyaları</h3>
+          <div class="table-container">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Dosya</th>
+                  <th>Soru Metni</th>
+                  <th>Soru Süresi</th>
+                  <th>Duraklama (Break)</th>
+                  <th>Dinle</th>
+                  <th>İndir</th>
+                </tr>
+              </thead>
+              <tbody id="tpl-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE BATCH ACCORDION -->
+      <div class="card card-collapsible" style="margin-top: 2rem; background: rgba(14, 21, 38, 0.5);">
+        <details>
+          <summary style="font-size: 0.95rem;">📦 Ek Araç: Satır Satır Toplu MP3 Üretici (Batch Processor)</summary>
+          <div style="margin-top: 1.25rem;">
+            <div class="card-header-actions" style="margin-bottom: 0.75rem;">
+              <p class="card-sub" style="margin: 0;">Her satır ayrı bir MP3 dosyası olarak üretilir, ayrıca tüm liste birleşik tek bir Master MP3 ve ZIP olarak paketlenir.</p>
+              <button class="btn btn-secondary btn-sm" onclick="loadBatchPreset()">✈️ ATC Landing Setini Yükle</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="batch-text-lines">Satır Satır Metin Girişi:</label>
+              <textarea id="batch-text-lines" class="text-editor" rows="6" placeholder="Landing is one of the most critical phases during a flight..."></textarea>
+            </div>
+
+            <div class="batch-settings-bar">
+              <div class="setting-item">
+                <label>⏱️ Kelimeler Arası Boşluk:</label>
+                <select id="batch-word-pause" class="form-control-sm">
+                  <option value="0" selected>0 ms (Doğal Akış)</option>
+                  <option value="150">150 ms (Hafif Netleşme)</option>
+                  <option value="250">250 ms (Dikte / Temiz Telaffuz)</option>
+                  <option value="400">400 ms (Havacılık / Telsiz Dikte)</option>
+                  <option value="600">600 ms (Ağır / Vurgulu)</option>
+                  <option value="1000">1000 ms (1 sn Tam Duraklama)</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Cümleler Arası Boşluk:</label>
+                <select id="batch-inter-pause" class="form-control-sm">
+                  <option value="1000">1.0 saniye</option>
+                  <option value="1500" selected>1.5 saniye</option>
+                  <option value="2000">2.0 saniye</option>
+                  <option value="3000">3.0 saniye</option>
+                </select>
+              </div>
+              <div class="setting-item checkbox-item">
+                <label><input type="checkbox" id="batch-whisper-checkbox" checked> Whisper ile otomatik doğrula</label>
+              </div>
+              <button id="btn-batch-generate" class="btn btn-primary" onclick="startBatchGeneration()">
+                🚀 Toplu MP3 Setini Başlat
+              </button>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div id="batch-progress-box" class="progress-box" style="display: none; margin-top: 1rem;">
+              <div class="progress-bar-outer">
+                <div id="batch-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <div id="batch-progress-text" class="progress-text">İşleniyor: 0 / 0</div>
+            </div>
+
+            <!-- BATCH RESULTS AREA -->
+            <div id="batch-results-area" style="display: none; margin-top: 1.5rem;">
+              <div class="download-hero-card">
+                <div class="download-hero-content">
+                  <h3>🎉 Final MP3 Setiniz Hazır!</h3>
+                  <p id="batch-summary-text">13 adet MP3 dosyası, Master birleşik ses ve JSON manifest üretildi.</p>
+                </div>
+                <div class="download-hero-actions">
+                  <a id="btn-download-zip" href="#" download class="btn btn-download-hero">
+                    📦 final_set_audio.zip İndir
+                  </a>
+                  <a id="btn-download-master" href="#" download class="btn btn-secondary">
+                    🎵 Master Birleşik MP3 İndir
+                  </a>
+                </div>
+              </div>
+
+              <div class="table-container">
+                <table class="batch-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Dosya</th>
+                      <th>Metin</th>
+                      <th>Süre</th>
+                      <th>Whisper Doğruluğu</th>
+                      <th>Dinle</th>
+                    </tr>
+                  </thead>
+                  <tbody id="batch-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB: EMRE-TTS AGENT -->
+    <section id="emretts-tab" class="tab-content">
+      <!-- Agent Hero Banner -->
+      <div class="agent-banner">
+        <div>
+          <div class="agent-banner-title">
+            <span>🤖 EMRE-TTS LISTENING AGENT (v2)</span>
+            <span class="badge badge-offline">Yazı Biçimi Tabanlı</span>
+            <span class="badge badge-whisper">Hızlı Ayrıştırıcı</span>
+          </div>
+          <p class="agent-banner-desc">
+            Word (.docx) veya Metin sınav dokümanını yükleyin. Düz yazı = <strong>Ses 1</strong>, Kalın = <strong>Ses 2</strong>, İtalik = <strong>Ses 3</strong> olarak otomatik ayrıştırılır, Biçim Denetim Tablosu üretilir, son onayınızla Master ve Soru MP3'leri sentezlenir.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline-cyan btn-sm" onclick="loadEmreAgentSample()" id="btn-agent-load-sample">
+            📄 Örnek Word Sınavını Yükle (Madde 21-23)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openOutputFolder('emretts')">
+            📁 Çıktı Klasörünü Aç
+          </button>
+        </div>
+      </div>
+
+      <!-- Upload & Quick Input Card -->
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <!-- Left: Drag and Drop -->
+          <div>
+            <label class="form-label">📂 Word (.docx) veya Metin (.txt) Dosyası Yükleyin:</label>
+            <div id="agent-drop-zone" class="agent-drop-zone" onclick="document.getElementById('agent-file-input').click()">
+              <input type="file" id="agent-file-input" accept=".docx,.txt,.md" style="display: none;" onchange="handleAgentFileSelected(event)">
+              <div class="agent-drop-icon">📑</div>
+              <div class="agent-drop-text" id="agent-file-display-name">Sınav Dosyasını Buraya Sürükleyin veya Tıklayın</div>
+              <div class="agent-drop-subtext">Desteklenen: .docx (Word Sınav Metni), .txt, .md</div>
+              <button type="button" class="btn btn-primary btn-xs">Bilgisayardan Dosya Seç</button>
+            </div>
+          </div>
+
+          <!-- Right: Text Paste & Direct Testing -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="form-label" style="margin-bottom: 0;">📝 veya Doğrudan Metin / Markdown Yapıştırın:</label>
+              <button type="button" class="btn btn-outline-cyan btn-xs" onclick="pasteSampleMarkdownToAgent()">Örnek Metin Yapıştır</button>
+            </div>
+            <textarea id="agent-text-input" class="text-editor" rows="6" placeholder="Directions for items 1 to 24...&#10;21- The captain told the sergeant...&#10;22- Did you choose any of the items in the list?&#10;**Yes, I chose two items.**&#10;*What did the woman finally make?*"></textarea>
+          </div>
+        </div>
+
+        <!-- Voice & Engine Toolbar -->
+        <div class="speakers-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <div class="section-micro-title" style="margin-bottom: 0;">SES EŞLEME VE PARAMETRELER</div>
+            <div class="engine-toggle-pills">
+              <button type="button" id="btn-agent-engine-edge" class="engine-pill-btn active" onclick="selectAgentEngine('edge')">🌐 Neural Edge</button>
+              <button type="button" id="btn-agent-engine-piper" class="engine-pill-btn" onclick="selectAgentEngine('piper')">🏠 Piper Neural</button>
+              <button type="button" id="btn-agent-engine-sapi5" class="engine-pill-btn" onclick="selectAgentEngine('offline')">Çevrimdışı SAPI5</button>
+            </div>
+          </div>
+
+          <div class="speakers-grid">
+            <!-- SES 1 -->
+            <div class="speaker-card speaker-s1">
+              <div class="speaker-header">
+                <span class="speaker-badge s1-badge">SES 1</span>
+                <span class="speaker-role">Düz Yazı / Guy</span>
+              </div>
+              <div class="speaker-label">Seslendirici</div>
+              <select id="agent-voice1" class="form-control-sm speaker-select"></select>
+            </div>
+
+            <!-- SES 2 -->
+            <div class="speaker-card speaker-s2">
+              <div class="speaker-header">
+                <span class="speaker-badge s2-badge">SES 2</span>
+                <span class="speaker-role">Kalın (Bold) / Jenny</span>
+              </div>
+              <div class="speaker-label">Seslendirici</div>
+              <select id="agent-voice2" class="form-control-sm speaker-select"></select>
+            </div>
+
+            <!-- SES 3 -->
+            <div class="speaker-card speaker-s3">
+              <div class="speaker-header">
+                <span class="speaker-badge s3-badge">SES 3</span>
+                <span class="speaker-role">İtalik / Ryan</span>
+              </div>
+              <div class="speaker-label">Seslendirici</div>
+              <select id="agent-voice3" class="form-control-sm speaker-select"></select>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <label class="setting-label" for="agent-rate-input" style="margin: 0;">Konuşma Hızı:</label>
+              <input type="text" id="agent-rate-input" class="form-control-sm" value="0.75" style="width: 70px; text-align: center;">
+              <span class="field-hint" style="margin: 0;">(0.75 = Murf −25% Listening Standardı)</span>
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+              <button type="button" id="btn-agent-parse" class="btn btn-primary" onclick="parseAgentDocument()" style="padding: 0.6rem 1.4rem; font-weight: 700;">
+                🔍 Sınavı Ayrıştır & Denetim Tablosunu Çıkar
+              </button>
+              <button type="button" id="btn-agent-save" class="btn btn-success" onclick="saveCurrentAgentExam()" style="padding: 0.6rem 1.4rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                💾 KAYDET
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit and SSML Workspace Grid -->
+      <div id="agent-workspace-area" style="display: none;">
+        <div class="grid-layout" style="grid-template-columns: 1.25fr 1fr; gap: 1.25rem;">
+          <!-- Left: Biçim Denetim Tablosu -->
+          <div class="card" style="display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">📋 Biçim Denetim Tablosu (QA Audit)</h3>
+              <button type="button" class="btn btn-outline-cyan btn-xs" onclick="copyAgentAuditMarkdown()">Markdown Raporunu Kopyala</button>
+            </div>
+            <p class="field-hint" style="margin-bottom: 0.75rem;">
+              Word biçimlerinin (Normal, Kalın, İtalik) doğru seslere atandığını kontrol edin.
+            </p>
+
+            <div class="agent-stats-bar" id="agent-stats-container">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div id="agent-warning-container" style="display: none;"></div>
+
+            <div class="table-container" style="max-height: 480px; overflow-y: auto; margin-top: 0.5rem;">
+              <table class="batch-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">Madde</th>
+                    <th style="width: 80px;">Ses</th>
+                    <th style="width: 100px;">Biçim</th>
+                    <th>Metin Önizleme</th>
+                  </tr>
+                </thead>
+                <tbody id="agent-audit-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: SSML Code Viewer/Editor -->
+          <div class="card" style="display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">🎯 Üretilen SSML Kodu</h3>
+              <div class="preset-buttons">
+                <button type="button" class="btn btn-primary btn-xs" onclick="copyAgentSsmlCode()">📋 Kopyala</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="downloadAgentSsmlFile()">↓ .ssml</button>
+              </div>
+            </div>
+            <p class="field-hint" style="margin-bottom: 0.75rem;">
+              Agent tarafından otomatik oluşturulmuştur. Gerekirse duraklamaları ve etiketleri doğrudan düzenleyebilirsiniz.
+            </p>
+
+            <div class="code-editor-container" style="flex: 1; min-height: 480px;">
+              <div class="code-line-numbers" id="agent-ssml-line-numbers">1</div>
+              <textarea id="agent-ssml-editor" class="text-editor code-editor-ssml" rows="22" spellcheck="false" oninput="updateAgentLineNumbers()" onscroll="syncAgentLineScroll()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION & CONFIRMATION HERO BAR -->
+        <div class="card" style="margin-top: 1.25rem; background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(20, 29, 47, 0.9)); border-color: rgba(16, 185, 129, 0.4);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="font-size: 1.05rem; font-weight: 700; color: #f8fafc;">
+                ✅ Son Kontrol & Ses Üretim Onayı
+              </div>
+              <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 2px;">
+                Yukarıdaki denetim tablosunu ve SSML kodunu kontrol ettiyseniz, tek tıkla seslendirmeyi başlatın.
+              </p>
+            </div>
+            <button type="button" id="btn-agent-synthesize" class="btn btn-success" style="font-size: 1.05rem; padding: 0.85rem 2rem; font-weight: 700; border-radius: var(--radius-md);" onclick="synthesizeAgentAudio()">
+              🎙️ Onayla ve Sesi Üret (Master MP3, Soru Parçaları & ZIP)
+            </button>
+          </div>
+
+          <!-- Progress Indicator -->
+          <div id="agent-progress-box" class="progress-box" style="display: none; margin-top: 1rem;">
+            <div class="progress-bar-outer">
+              <div id="agent-progress-fill" class="progress-bar-fill" style="width: 100%;"></div>
+            </div>
+            <div id="agent-progress-text" class="progress-text">Ses sentezleniyor, lütfen bekleyin...</div>
+          </div>
+        </div>
+
+        <!-- RESULTS / DOWNLOADS AREA -->
+        <div id="agent-results-area" style="display: none; margin-top: 1.25rem;">
+          <div class="download-hero-card" style="border-color: rgba(16, 185, 129, 0.5);">
+            <div class="download-hero-content">
+              <h3>🎉 Sınav Sesleriniz Başarıyla Üretildi!</h3>
+              <p id="agent-results-summary">Master birleşik sınav MP3, her soruya ait bağımsız MP3 dosyaları ve ZIP arşivi hazırlandı.</p>
+              
+              <!-- Master Audio Player -->
+              <div style="margin-top: 1rem; width: 100%; max-width: 600px;">
+                <label style="font-size: 0.82rem; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">
+                  🎵 Master Sınav Sesi Önizleme (Birleşik Tek Parça):
+                </label>
+                <audio id="agent-master-audio-player" controls style="width: 100%; height: 42px; border-radius: 8px;"></audio>
+              </div>
+            </div>
+
+            <div class="download-hero-actions" style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button type="button" id="btn-agent-save-result" class="btn btn-success" onclick="saveCurrentAgentExam()" style="font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                💾 Sınavı & Üretilen Sesleri Kaydet
+              </button>
+              <a id="btn-agent-download-zip" href="#" download class="btn btn-download-hero" style="font-weight: 700;">
+                📦 listening_exam_audio.zip İndir
+              </a>
+              <a id="btn-agent-download-master" href="#" download class="btn btn-secondary">
+                🎵 Master Birleşik MP3 İndir
+              </a>
+              <button type="button" class="btn btn-outline-cyan btn-xs" onclick="openOutputFolder('emretts')">
+                📁 Çıktı Klasörünü Aç (Windows)
+              </button>
+            </div>
+          </div>
+
+          <!-- Question-by-Question Audio Files Table -->
+          <div class="card" style="margin-top: 1rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #f8fafc;">
+              🎧 Soru Soru MP3 Parçaları ve İndirme Bağlantıları:
+            </h4>
+            <div class="table-container">
+              <table class="batch-table">
+                <thead>
+                  <tr>
+                    <th style="width: 70px;">Madde</th>
+                    <th>Başlık / Metin</th>
+                    <th style="width: 90px;">Süre</th>
+                    <th style="width: 220px;">Ses Oynatıcı</th>
+                    <th style="width: 110px;">İndir</th>
+                  </tr>
+                </thead>
+                <tbody id="agent-questions-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SAVED EXAMS (KAYITLILAR) -->
+    <section id="saved-tab" class="tab-content">
+      <!-- Saved Hero Banner -->
+      <div class="agent-banner" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95)); border-color: rgba(59, 130, 246, 0.4);">
+        <div>
+          <div class="agent-banner-title">
+            <span>💾 KAYITLI SINAVLAR VE SES ARŞİVİ</span>
+            <span class="badge badge-colab" id="saved-count-badge">0 Sınav Kayıtlı</span>
+            <span class="badge badge-offline">Kalıcı Disk Depolama</span>
+          </div>
+          <p class="agent-banner-desc">
+            Kaydedilen tüm listening sınavları, soru metinleri, SSML kodları ve üretilen MP3 sesleri burada kalıcı olarak saklanır. Uygulamayı kapatsanız dahi silinmez. Bir sınava tıklayarak ses metinlerini ve SSML kodunu anında inceleyebilir, seste değişiklik yapmak istediğinizde <strong>📂 Düzenle & Yükle</strong> butonu ile tek tıkla stüdyoya aktarabilirsiniz.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+          <button type="button" class="btn btn-outline-cyan btn-sm" onclick="loadSavedExams()">
+            🔄 Yenile
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openOutputFolder('saved')">
+            📁 Kayıtlılar Klasörünü Aç (Windows)
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="card" style="margin-bottom: 1.25rem; padding: 0.85rem 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div style="flex: 1; min-width: 260px; max-width: 480px; position: relative;">
+            <input type="text" id="saved-search-input" class="form-control" placeholder="🔍 Kayıtlı sınavlarda başlık veya metin ara..." oninput="filterSavedExams()">
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <span class="field-hint" style="margin: 0; color: #94a3b8;">Kalıcı Depolama Konumu:</span>
+            <code style="font-size: 0.78rem; background: rgba(15, 23, 42, 0.8); padding: 3px 8px; border-radius: 6px; color: #38bdf8; border: 1px solid var(--border);">dist/_internal/output/emretts/saved</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Layout: Grid on Left, Inspector on Right -->
+      <div class="saved-layout" id="saved-main-layout">
+        <!-- Left: Cards Grid (Kutu Kutu) -->
+        <div class="saved-grid-column">
+          <div id="saved-exams-grid" class="saved-exams-grid">
+            <!-- Dynamically populated cards -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="saved-empty-state" class="card saved-empty-card" style="display: none; text-align: center; padding: 3rem 1.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 0.75rem;">📂</div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.5rem;">Henüz Kayıtlı Sınav Bulunmuyor</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem auto;">
+              EMRE-TTS AGENT sekmesinde sınav dokümanınızı ayrıştırıp seslerini ürettikten sonra <strong>💾 KAYDET</strong> butonuna basarak kalıcı olarak buraya kaydedebilirsiniz.
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchToEmreTtsTab()">
+              🤖 EMRE-TTS AGENT'a Git
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Instant Inspector / Preview Panel -->
+        <div class="saved-inspector-column">
+          <!-- Placeholder when no exam is selected -->
+          <div id="saved-inspector-placeholder" class="card saved-inspector-placeholder" style="text-align: center; padding: 3rem 1.5rem; color: #94a3b8; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: rgba(15, 23, 42, 0.4);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem; opacity: 0.8;">👈</div>
+            <h4 style="color: #cbd5e1; margin-bottom: 0.35rem; font-size: 1.05rem; font-weight: 700;">Sınav İnceleme & Önizleme Paneli</h4>
+            <p style="font-size: 0.85rem; max-width: 320px; margin: 0 auto; line-height: 1.5;">
+              Soru metinlerini, SSML kodunu ve MP3 oynatıcıları görüntülemek için soldaki bir sınav kartına tıklayın.
+            </p>
+          </div>
+
+          <div id="saved-exam-inspector" class="card saved-inspector-card" style="display: none;">
+            <div class="saved-inspector-header">
+              <div style="min-width: 0; flex: 1;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+                  <span class="badge badge-colab" id="inspector-badge-engine">🌐 Edge</span>
+                  <span class="badge badge-offline" id="inspector-badge-status">✅ Ses Hazır</span>
+                  <span class="badge" style="background: rgba(148, 163, 184, 0.15); color: #cbd5e1;" id="inspector-badge-date">10.11.2026</span>
+                </div>
+                <h3 id="inspector-title" class="saved-inspector-title">Sınav Başlığı</h3>
+                <p id="inspector-meta" style="font-size: 0.8rem; color: #94a3b8; margin: 0;">4 Soru • 2 dk 15 sn</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="closeSavedInspector()" title="Kapat" style="padding: 4px 8px; font-weight: bold;">✕</button>
+            </div>
+
+            <!-- Primary Action Bar for Selected Exam -->
+            <div class="saved-inspector-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-inspector-load-agent" onclick="loadSelectedSavedExamIntoAgent()" style="flex: 1; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                📂 Düzenle & Yükle (EMRE-TTS)
+              </button>
+              <button type="button" class="btn btn-outline-cyan btn-sm" id="btn-inspector-load-ssml" onclick="loadSelectedSavedExamIntoSsmlStudio()" title="SSML Şablon Stüdyosuna Aktar">
+                🎯 SSML Stüdyoda Aç
+              </button>
+              <a id="btn-inspector-download-master" href="#" download class="btn btn-secondary btn-sm" style="display: none;">
+                🎵 Master MP3
+              </a>
+              <a id="btn-inspector-download-zip" href="#" download class="btn btn-outline-cyan btn-sm" style="display: none;">
+                📦 ZIP İndir
+              </a>
+              <button type="button" class="btn btn-outline-danger btn-sm" id="btn-inspector-delete" onclick="deleteSelectedSavedExam()" title="Bu sınavı sil">
+                🗑️ Sil
+              </button>
+            </div>
+
+            <!-- Master Audio Player in Inspector (if audio ready) -->
+            <div id="inspector-master-audio-box" style="display: none; margin: 0.75rem 0; padding: 0.75rem; background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid var(--border);">
+              <label style="font-size: 0.78rem; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">
+                🎵 Master Sınav Sesi:
+              </label>
+              <audio id="inspector-master-audio" controls style="width: 100%; height: 36px;"></audio>
+            </div>
+
+            <!-- Sub Navigation Tabs for Inspector -->
+            <div class="inspector-subtabs">
+              <button type="button" class="inspector-subtab active" data-subtab="questions" onclick="switchInspectorSubtab('questions')">📝 Ses Metni & Sorular</button>
+              <button type="button" class="inspector-subtab" data-subtab="ssml" onclick="switchInspectorSubtab('ssml')">🎯 SSML Kodu</button>
+              <button type="button" class="inspector-subtab" data-subtab="raw" onclick="switchInspectorSubtab('raw')">📄 Ham Metin</button>
+              <button type="button" class="inspector-subtab" data-subtab="audit" onclick="switchInspectorSubtab('audit')">📋 Denetim Raporu</button>
+            </div>
+
+            <!-- Subtab Pane 1: Question Breakdown with Audio Players -->
+            <div id="inspector-pane-questions" class="inspector-pane active">
+              <div id="inspector-questions-list" class="inspector-questions-list">
+                <!-- Dynamically populated question items -->
+              </div>
+            </div>
+
+            <!-- Subtab Pane 2: SSML Code Viewer -->
+            <div id="inspector-pane-ssml" class="inspector-pane" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Kayıtlı Sınavın SSML Markup Kodu:</span>
+                <button type="button" class="btn btn-outline-cyan btn-xs" onclick="copyInspectorSsml()">📋 SSML Kopyala</button>
+              </div>
+              <pre class="code-editor-ssml" id="inspector-ssml-code" style="max-height: 400px; overflow: auto; padding: 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.4; border-radius: 6px; background: #0a0f1d; color: #38bdf8; white-space: pre-wrap; word-break: break-word;"></pre>
+            </div>
+
+            <!-- Subtab Pane 3: Raw Text -->
+            <div id="inspector-pane-raw" class="inspector-pane" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Sınav Ham Metni:</span>
+                <button type="button" class="btn btn-outline-cyan btn-xs" onclick="copyInspectorRawText()">📋 Metni Kopyala</button>
+              </div>
+              <pre id="inspector-raw-text" style="max-height: 400px; overflow: auto; padding: 0.75rem; font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.5; border-radius: 6px; background: #0a0f1d; color: #e2e8f0; white-space: pre-wrap; word-break: break-word;"></pre>
+            </div>
+
+            <!-- Subtab Pane 4: Audit Report -->
+            <div id="inspector-pane-audit" class="inspector-pane" style="display: none;">
+              <div id="inspector-audit-content" style="max-height: 400px; overflow: auto; padding: 0.75rem; font-size: 0.82rem; line-height: 1.5; background: #0a0f1d; border-radius: 6px; color: #cbd5e1; white-space: pre-wrap;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="whisper-tab" class="tab-content">
+      <div class="card">
+        <h2 class="card-title">🔍 Whisper AI Ses & Boşluk Doğrulayıcı</h2>
+        <p class="card-sub">Üretilen MP3 seslerini OpenAI Whisper modeliyle tersine çevirerek kelimeler arası duraklamaları ve harf/kelime doğruluğunu (WER) inceler.</p>
+
+        <div class="whisper-tool-grid">
+          <div class="form-group">
+            <label class="form-label" for="whisper-model-select">Whisper Model Boyutu:</label>
+            <select id="whisper-model-select" class="form-control">
+              <option value="tiny" selected>tiny (Ultra hızlı - 39M parametre)</option>
+              <option value="base">base (Dengeli - 74M parametre)</option>
+              <option value="turbo">turbo (En Yüksek Kalite / Hız - Large-v3 tabanlı)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Doğrulanacak MP3 Dosyası:</label>
+            <input type="file" id="whisper-file-input" accept="audio/*" class="form-control">
+          </div>
+        </div>
+
+        <button class="btn btn-accent" onclick="runWhisperStandalone()">🎙️ Sesi Analiz Et & Zaman Damgalarını Çıkar</button>
+
+        <div id="whisper-standalone-results" style="display: none; margin-top: 1.5rem;">
+          <!-- Result rendered here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GOOGLE COLAB -->
+    <section id="colab-tab" class="tab-content">
+      <div class="card">
+        <h2 class="card-title">🚀 Google Colab Entegrasyonu & Bulut GPU</h2>
+        <p class="card-sub">Aynı projeyi Google Colab üzerinde NVIDIA T4 GPU ile ücretsiz çalıştırabilir, Google Drive'a kaydedebilir veya terminalden <code>colab exec</code> ile sürebilirsiniz.</p>
+
+        <div class="colab-features-grid">
+          <div class="colab-card">
+            <h3>⚡ 1. Colab Notebook (.ipynb)</h3>
+            <p>Tarayıcınızda tek tıkla açabileceğiniz hazır interaktif Jupyter Notebook.</p>
+            <a href="/download_notebook" class="btn btn-primary btn-sm">📓 Notebook'u İndir (.ipynb)</a>
+          </div>
+
+          <div class="colab-card">
+            <h3>💻 2. Terminal Colab CLI</h3>
+            <p>Google Colab CLI ile doğrudan terminalden bulut GPU oturumu açıp toplu ses üretebilirsiniz:</p>
+            <pre class="code-block">colab new -s ses-oturum --gpu T4
+colab exec -s ses-oturum -f tts_studio_cli.py -- --preset atc_landing
+colab download -s ses-oturum /content/output/final_set_audio.zip ./</pre>
+          </div>
+
+          <div class="colab-card">
+            <h3>📁 3. Google Drive Otomatik Eşitleme</h3>
+            <p>Colab üzerinde üretilen tüm MP3 setleri doğrudan <code>/content/drive/MyDrive/Colab_Workspace/outputs</code> altına yedeklenir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Local & Colab TTS Audio Studio • Powered by Offline SAPI5, Neural TTS, and OpenAI Whisper</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

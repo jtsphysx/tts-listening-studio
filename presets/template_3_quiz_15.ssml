@@ -1,0 +1,34 @@
+<speak>
+  <!-- Blok 1: Yönerge -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.85">
+      Quiz Part 1. Listen to questions 1 to 15 and mark your answers. <break time="3s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 2: Sorular 1-15 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.85">
+      1. <break time="1s"/> What time does the morning briefing start? <break time="5s"/><break time="5s"/>
+      2. <break time="1s"/> Which gate is designated for cargo arrival? <break time="5s"/><break time="5s"/>
+      3. <break time="1s"/> How often must the radar system be calibrated? <break time="5s"/><break time="5s"/>
+      4. <break time="1s"/> Who is responsible for flight safety checks today? <break time="5s"/><break time="5s"/>
+      5. <break time="1s"/> Why was the departure delayed by thirty minutes? <break time="5s"/><break time="5s"/>
+      6. <break time="1s"/> Where is the emergency equipment stored? <break time="5s"/><break time="5s"/>
+      7. <break time="1s"/> Did the technician replace the damaged cable? <break time="5s"/><break time="5s"/>
+      8. <break time="1s"/> What is the maximum payload for this transport plane? <break time="5s"/><break time="5s"/>
+      9. <break time="1s"/> Has the landing strip been cleared of ice? <break time="5s"/><break time="5s"/>
+      10. <break time="1s"/> Who authorized the detour around the thunderstorm? <break time="5s"/><break time="5s"/>
+      11. <break time="1s"/> What does code red signify in this hangar? <break time="5s"/><break time="5s"/>
+      12. <break time="1s"/> How many gallons of fuel were loaded into the right wing? <break time="5s"/><break time="5s"/>
+      13. <break time="1s"/> Is the backup generator tested weekly? <break time="5s"/><break time="5s"/>
+      14. <break time="1s"/> When will the next weather satellite image arrive? <break time="5s"/><break time="5s"/>
+      15. <break time="1s"/> What is the required runway length for this aircraft? <break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 3: Kapanış -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.85">
+      End of quiz. Put down your pencils. <break time="3s"/>
+    </prosody>
+  </voice>
+</speak>

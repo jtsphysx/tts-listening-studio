@@ -1,0 +1,16 @@
+<speak>
+  <prosody rate="0.95">
+ 
+1. <break time="1s"/> Look at this coat. Do you like it? Yes, I do. How much is it? It is seventy dollars. What is the price of the coat? <break time="10s"/><break time="10s"/>
+2. <break time="1s"/> The sergeant is going outside the building. What must he do? <break time="10s"/><break time="10s"/>
+3. <break time="1s"/> Samuel is going to a party. What can he wear? <break time="10s"/><break time="10s"/>
+4. <break time="1s"/> It is cold. What is Karl doing? <break time="10s"/><break time="10s"/>
+5. <break time="1s"/> Can dogs fly? No, but they can run. What can fish do? <break time="10s"/><break time="10s"/>
+6. <break time="1s"/> It is a very hot and sunny day. Jeff is going swimming. What season is it? <break time="10s"/><break time="10s"/>
+7. <break time="1s"/> What are these on the desk? <break time="10s"/><break time="10s"/>
+8. <break time="1s"/> My family will go to London in October. When will they go there? <break time="10s"/><break time="10s"/>
+9. <break time="1s"/> Tomorrow is Thursday. Yesterday was Tuesday. What is today? <break time="10s"/><break time="10s"/>
+10. <break time="1s"/> This month is May. What is the next month? <break time="10s"/><break time="10s"/>
+ 
+ </prosody>
+</speak>

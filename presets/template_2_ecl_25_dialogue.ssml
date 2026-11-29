@@ -1,0 +1,540 @@
+<speak>
+  <!-- Blok 1: Sınav Yönergesi (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Listening Comprehension Exam Part 1. <break time="1s"/>
+      Directions for items 1 to 25. Listen to each dialogue and select the best answer. <break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 1 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      1. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Did you finish the inspection report? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Yes, it is on the commander's desk. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Where is the inspection report? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 2 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      2. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      What time does the morning flight depart? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      It is scheduled for zero eight thirty. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      When will the aircraft take off? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 3 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      3. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Is the runway surface dry today? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      No, there was light rain earlier. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      How is the runway condition? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 4 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      4. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Did the mechanic check the fuel level? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      He confirmed tanks are completely full. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What did the mechanic report? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 5 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      5. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Where should we park the cargo truck? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Behind hangar number four. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Where does the vehicle belong? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 6 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      6. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Can you read this flight map clearly? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      The markings are a bit faded. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What is wrong with the flight map? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 7 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      7. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Who approved the maintenance schedule? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Captain Miller signed it yesterday. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Who gave permission for maintenance? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 8 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      8. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Why was the radio frequency changed? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      To avoid tower interference. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Why did they switch frequencies? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 9 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      9. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Has the spare engine arrived yet? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Yes, the logistics team received it. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What arrived for the team? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 10 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      10. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Will the weather clear up by noon? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      The forecast indicates heavy fog. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What weather is expected? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 11 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      11. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      How many recruits reported for duty? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      All twenty-four were present. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      How many recruits arrived? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 12 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      12. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Do you have the security badge? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      I left it in my office drawer. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Where is the security badge? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 13 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      13. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      What caused the engine warning light? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      A faulty temperature sensor. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Why did the warning light activate? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 14 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      14. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Is the briefing room available now? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Squadron Bravo is meeting inside. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Can they use the briefing room? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 15 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      15. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      When will the training exercise begin? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Promptly at fourteen hundred hours. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      At what time does training start? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 16 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      16. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Did the pilot file the flight plan? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Yes, sent directly to air control. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Who received the flight plan? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 17 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      17. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Where is Sergeant Adams stationed? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      At the northern observation post. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Where can Adams be found? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 18 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      18. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Are all hydraulic lines secure? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      The technician just inspected them. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What did the technician inspect? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 19 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      19. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Why did the generator shut down? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      The circuit breaker tripped. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What caused the power shutdown? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 20 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      20. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Can you assist with this cargo load? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      I will be ready in ten minutes. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      When will assistance be available? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 21 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      21. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Has the runway lighting been tested? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Yes, fully operational tonight. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Are the runway lights working? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 22 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      22. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Who ordered the perimeter patrol? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      The duty officer issued the order. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Who gave the patrol order? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 23 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      23. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Is the oxygen supply sufficient? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      Tanks are verified at one hundred percent. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What is the oxygen level? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 24 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      24. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Where do we submit these forms? <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      At the administrative window. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Where should forms be turned in? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 25 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      25. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.80">
+      Officer Davis works at the border where his duty is to inspect every vehicle. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-GB-RyanNeural">
+    <prosody rate="0.80">
+      He discovered illegal cargo and notified the authorities immediately. <break time="1s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      What did Officer Davis accomplish during his duty? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok Kapanış (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      This is the end of the listening examination. <break time="5s"/>
+    </prosody>
+  </voice>
+</speak>

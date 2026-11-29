@@ -1,0 +1,29 @@
+<speak>
+  <!-- Blok 1: Yönerge -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Listening Test. Directions for items 1 to 10. <break time="2s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 2: Sorular 1-10 -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      1. <break time="1s"/> Look at this coat. Do you like it? Yes, I do. How much is it? It is seventy dollars. What is the price of the coat? <break time="5s"/><break time="5s"/><break time="5s"/>
+      2. <break time="1s"/> The sergeant is going outside the building. What must he do? <break time="5s"/><break time="5s"/><break time="5s"/>
+      3. <break time="1s"/> Samuel is going to a party. What can he wear? <break time="5s"/><break time="5s"/><break time="5s"/>
+      4. <break time="1s"/> It is cold. What is Karl doing? <break time="5s"/><break time="5s"/><break time="5s"/>
+      5. <break time="1s"/> Can dogs fly? No, but they can run. What can fish do? <break time="5s"/><break time="5s"/><break time="5s"/>
+      6. <break time="1s"/> It is a very hot and sunny day. Jeff is going swimming. What season is it? <break time="5s"/><break time="5s"/><break time="5s"/>
+      7. <break time="1s"/> What are these items on the desk? <break time="5s"/><break time="5s"/><break time="5s"/>
+      8. <break time="1s"/> My family will go to London in October. When will they go there? <break time="5s"/><break time="5s"/><break time="5s"/>
+      9. <break time="1s"/> Tomorrow is Thursday. Yesterday was Tuesday. What day is today? <break time="5s"/><break time="5s"/><break time="5s"/>
+      10. <break time="1s"/> This month is May. What is the next month? <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 3: Kapanış -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      This is the end of the test. <break time="3s"/>
+    </prosody>
+  </voice>
+</speak>

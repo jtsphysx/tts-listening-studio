@@ -1,0 +1,70 @@
+<speak>
+  <!-- Blok 1: Yönerge (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      Paragraph Listening and Dictation Examination. <break time="1s"/>
+      Listen to the paragraph and question, then select the best answer on your answer sheet. <break time="4s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 1: Paragraf -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      1. <break time="1s"/> Captain Miller oversees all flight dispatch operations at the central air base. Each morning he reviews weather charts, verifies aircraft readiness with maintenance chiefs, and assigns flight corridors. <break time="2s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      What is Captain Miller primary morning responsibility? <break time="5s"/><break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 2: Paragraf -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      2. <break time="1s"/> Aviation fuel must be stored in specialized double-walled tanks to avoid condensation and temperature fluctuations. Regular testing ensures no water or microscopic debris contaminates the turbine systems. <break time="2s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      Why is fuel stored in double-walled tanks? <break time="5s"/><break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 3: Paragraf -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      3. <break time="1s"/> During low visibility landings, pilots rely extensively on the Instrument Landing System. ILS transmits precise radio signals providing horizontal and vertical guidance down to the runway touchdown zone. <break time="2s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      What guidance does the ILS system provide to pilots? <break time="5s"/><break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 4: Paragraf -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      4. <break time="1s"/> The emergency response crew conducts simulated crash drills twice every month. Their primary objective is achieving full suppression and personnel evacuation within ninety seconds of alarm notification. <break time="2s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      What is the response time objective for the crash crew? <break time="5s"/><break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Soru 5: Paragraf -->
+  <voice name="en-US-JennyNeural">
+    <prosody rate="0.75">
+      5. <break time="1s"/> Modern air traffic control utilizes advanced satellite ADS-B tracking alongside ground radars. This provides controllers with second-by-second positional updates for all aircraft within five hundred nautical miles. <break time="2s"/>
+    </prosody>
+  </voice>
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      What benefit does satellite ADS-B tracking provide to controllers? <break time="5s"/><break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok Kapanış (Ken) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.75">
+      This concludes the paragraph listening examination. <break time="5s"/>
+    </prosody>
+  </voice>
+</speak>

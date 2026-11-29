@@ -1,0 +1,10 @@
+# Örnek Giriş Metinleri - Satır bazında MP3 üretimi
+# İster [pause:500ms] etiketleri kullanın, ister kelime arası boşluk sürgüsünü ayarlayın.
+
+Landing gear [pause:600ms] down and locked.
+Checklist completed, ready for final approach.
+Tower [pause:400ms] this is Turkish seven four seven [pause:500ms] on final runway three five left.
+Wind two seven zero degrees at eight knots, cleared to land.
+Brakes checked, flaps set to forty degrees.
+Taxi via Bravo, contact ground on one two one point seven.
+Welcome to Istanbul airport, have a great day.

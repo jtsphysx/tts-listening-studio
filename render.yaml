@@ -1,0 +1,12 @@
+# Render.com Blueprint - 1-Click Web App Deployment from GitHub
+services:
+  - type: web
+    name: tts-listening-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8080"

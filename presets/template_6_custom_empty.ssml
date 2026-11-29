@@ -1,0 +1,44 @@
+<speak>
+  <!-- Blok 1: Yönergeler -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      Part 1 Listening. Directions for items 1 to 25. Listen and choose the best answer. <break time="3s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 2: Sorular 1-25 (Özelleştirilebilir Soru İskeleti) -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      1. <break time="1s"/> Question 1 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      2. <break time="1s"/> Question 2 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      3. <break time="1s"/> Question 3 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      4. <break time="1s"/> Question 4 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      5. <break time="1s"/> Question 5 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      6. <break time="1s"/> Question 6 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      7. <break time="1s"/> Question 7 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      8. <break time="1s"/> Question 8 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      9. <break time="1s"/> Question 9 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      10. <break time="1s"/> Question 10 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      11. <break time="1s"/> Question 11 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      12. <break time="1s"/> Question 12 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      13. <break time="1s"/> Question 13 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      14. <break time="1s"/> Question 14 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      15. <break time="1s"/> Question 15 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      16. <break time="1s"/> Question 16 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      17. <break time="1s"/> Question 17 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      18. <break time="1s"/> Question 18 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      19. <break time="1s"/> Question 19 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      20. <break time="1s"/> Question 20 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      21. <break time="1s"/> Question 21 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      22. <break time="1s"/> Question 22 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      23. <break time="1s"/> Question 23 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      24. <break time="1s"/> Question 24 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+      25. <break time="1s"/> Question 25 text here. <break time="5s"/><break time="5s"/><break time="5s"/>
+    </prosody>
+  </voice>
+  <!-- Blok 3: Kapanış -->
+  <voice name="en-US-GuyNeural">
+    <prosody rate="0.80">
+      This is the end of the test. <break time="3s"/>
+    </prosody>
+  </voice>
+</speak>
